@@ -26,6 +26,13 @@ spring:
                   - Path=/aaa/**
               filters:
                 - StripPrefix=0
+            # 认证服务路由
+            - id: tdd-auth
+              uri: lb://tdd-auth
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=0
   
   # 添加这一行 - 导入 Nacos 配置
   config:

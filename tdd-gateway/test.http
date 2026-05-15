@@ -1,0 +1,25 @@
+### 1. 用户登录 - 获取 Token
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### 2. 使用 Token 访问受保护的资源
+GET http://localhost:8089/aaa/hello
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### 3. 刷新 Token
+POST http://localhost:8081/auth/refresh?refreshToken=your_refresh_token_here
+
+### 4. 用户登出
+POST http://localhost:8081/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### 5. 验证 Token 是否有效
+GET http://localhost:8081/auth/validate
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
