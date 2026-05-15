@@ -13,18 +13,14 @@
     <artifactId>tdd-gateway</artifactId>
     <name>tdd-gateway</name>
     <description>API Gateway Service</description>
+    <properties>
+    </properties>
 
     <dependencies>
         <!-- Common Module -->
         <dependency>
             <groupId>com.tdd.meo</groupId>
             <artifactId>tdd-common</artifactId>
-        </dependency>
-
-        <!-- Spring Cloud Gateway -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-gateway</artifactId>
         </dependency>
 
         <!-- Nacos Discovery -->
@@ -69,6 +65,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
         </dependency>
     </dependencies>
 

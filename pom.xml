@@ -40,6 +40,7 @@
         <module>tdd-auth</module>
         <module>tdd-gateway</module>
         <module>tdd-user-service</module>
+        <module>tdd-aaa</module>
     </modules>
 
     <dependencyManagement>

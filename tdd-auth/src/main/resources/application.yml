@@ -1,19 +1,17 @@
 server:
   port: 8081
-
 spring:
   application:
     name: tdd-auth
-  
-  # Nacos 配置
   cloud:
     nacos:
       discovery:
-        server-addr: localhost:8848
-      config:
-        server-addr: localhost:8848
-        file-extension: yaml
-  
+        server-addr: 127.0.0.1:8848
+        namespace: dev
+      serverAddr: 127.0.0.1:8848
+  config:
+    import:
+      - nacos:nacos-config-example.properties?refreshEnabled=true
   # Redis 配置
   data:
     redis:

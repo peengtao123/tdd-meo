@@ -18,6 +18,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
@@ -28,6 +30,8 @@ import java.util.List;
 @Slf4j
 @Component
 public class AuthGlobalFilter implements GlobalFilter, Ordered {
+
+    private static final ObjectMapper objectMapper = new ObjectMapper();
 
     /**
      * 白名单路径(不需要认证)
@@ -96,10 +100,14 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
 
         Result<Void> result = Result.fail(ResultCode.UNAUTHORIZED.getCode(), message);
-        String body = com.fasterxml.jackson.databind.JsonUtils.toJson(result);
-
-        DataBuffer buffer = response.bufferFactory().wrap(body.getBytes(StandardCharsets.UTF_8));
-        return response.writeWith(Mono.just(buffer));
+        try {
+            String body = objectMapper.writeValueAsString(result);
+            DataBuffer buffer = response.bufferFactory().wrap(body.getBytes(StandardCharsets.UTF_8));
+            return response.writeWith(Mono.just(buffer));
+        } catch (Exception e) {
+            log.error("序列化响应失败", e);
+            return response.setComplete();
+        }
     }
 
     @Override
