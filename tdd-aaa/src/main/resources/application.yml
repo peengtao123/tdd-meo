@@ -1,15 +1,15 @@
 server:
-  port: 8081
+  port: 9090
 
 spring:
   application:
-    name: aaa
+    name: nacos-config-example
   cloud:
     nacos:
       discovery:
-        server-addr: 127.0.0.1:8848
-        namespace: dev
-      serverAddr: 127.0.0.1:8848 #如果用的云上托管版本，输入可访问的Nacos Server地址即可
+          server-addr: 127.0.0.1:8848
+      config:
+        serverAddr: 127.0.0.1:8848
   config:
     import:
       - nacos:nacos-config-example.properties?refreshEnabled=true
