@@ -1,0 +1,66 @@
+2026-05-15 17:09:42,399 INFO Initializes the Raft protocol, raft-config info : {"data":{},"members":["1cd6b2213d57:7848"],"strictMode":false,"selfMember":"1cd6b2213d57:7848"}
+
+2026-05-15 17:09:42,754 INFO ========= The raft protocol is starting... =========
+
+2026-05-15 17:09:43,222 INFO ========= The raft protocol start finished... =========
+
+2026-05-15 17:09:43,253 INFO create raft group : naming_persistent_service_v2
+
+2026-05-15 17:09:43,737 INFO create raft group : naming_persistent_service
+
+2026-05-15 17:09:43,737 INFO This Raft event changes : RaftEvent{groupId='naming_persistent_service_v2', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:09:43,851 INFO This Raft event changes : RaftEvent{groupId='naming_persistent_service', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:09:43,864 INFO create raft group : naming_instance_metadata
+
+2026-05-15 17:09:43,966 INFO create raft group : naming_service_metadata
+
+2026-05-15 17:09:43,974 INFO This Raft event changes : RaftEvent{groupId='naming_instance_metadata', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:09:44,074 INFO This Raft event changes : RaftEvent{groupId='naming_service_metadata', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:09:45,046 INFO create raft group : lock_acquire_service_v2
+
+2026-05-15 17:09:45,153 INFO This Raft event changes : RaftEvent{groupId='lock_acquire_service_v2', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:09:45,266 INFO create raft group : plugin_state
+
+2026-05-15 17:09:45,441 INFO This Raft event changes : RaftEvent{groupId='plugin_state', leader='1cd6b2213d57:7848', term=1, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:12:27,318 INFO shutdown jraft server
+
+2026-05-15 17:12:27,318 INFO ========= The raft protocol is starting to close =========
+
+2026-05-15 17:12:27,405 INFO ========= The raft protocol has been closed =========
+
+2026-05-15 17:13:01,810 INFO Initializes the Raft protocol, raft-config info : {"data":{},"members":["1cd6b2213d57:7848"],"strictMode":false,"selfMember":"1cd6b2213d57:7848"}
+
+2026-05-15 17:13:02,135 INFO ========= The raft protocol is starting... =========
+
+2026-05-15 17:13:02,537 INFO ========= The raft protocol start finished... =========
+
+2026-05-15 17:13:02,563 INFO create raft group : naming_persistent_service_v2
+
+2026-05-15 17:13:03,057 INFO create raft group : naming_persistent_service
+
+2026-05-15 17:13:03,054 INFO This Raft event changes : RaftEvent{groupId='naming_persistent_service_v2', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:13:03,157 INFO This Raft event changes : RaftEvent{groupId='naming_persistent_service', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:13:03,175 INFO create raft group : naming_instance_metadata
+
+2026-05-15 17:13:03,282 INFO create raft group : naming_service_metadata
+
+2026-05-15 17:13:03,286 INFO This Raft event changes : RaftEvent{groupId='naming_instance_metadata', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:13:03,392 INFO This Raft event changes : RaftEvent{groupId='naming_service_metadata', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:13:04,332 INFO create raft group : lock_acquire_service_v2
+
+2026-05-15 17:13:04,434 INFO This Raft event changes : RaftEvent{groupId='lock_acquire_service_v2', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+
+2026-05-15 17:13:04,543 INFO create raft group : plugin_state
+
+2026-05-15 17:13:04,647 INFO This Raft event changes : RaftEvent{groupId='plugin_state', leader='1cd6b2213d57:7848', term=2, raftClusterInfo=[1cd6b2213d57:7848]}
+

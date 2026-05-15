@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="untitled">
+    <bannerLeft>
+        <name>untitled</name>
+        <href>index.html</href>
+    </bannerLeft>
+
+    <body>
+        <menu name="项目信息">
+            <item name="首页" href="index.html"/>
+            <item name="关于" href="project-info.html"/>
+        </menu>
+
+        <menu name="测试报告">
+            <item name="单元测试报告" href="surefire-report.html"/>
+            <item name="JMeter 性能测试报告" href="jmeter-report.html"/>
+        </menu>
+
+        <menu ref="reports"/>
+    </body>
+</project>

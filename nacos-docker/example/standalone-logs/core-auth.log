@@ -1,0 +1,60 @@
+2026-05-15 17:10:15,779 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:15,848 DEBUG access denied, request: GET /v3/console/core/namespace/list, reason: Code: 401, Message: token expired!.
+
+2026-05-15 17:10:19,888 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:19,890 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:19,927 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-05-15 17:10:19,928 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:10:30,281 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:30,282 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:32,388 DEBUG auth start, request: GET /v3/console/core/cluster/nodes
+
+2026-05-15 17:10:32,390 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='/v1/core/cluster', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:10:34,069 DEBUG auth start, request: GET /v3/console/plugin/list
+
+2026-05-15 17:10:34,070 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/plugins', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:10:36,523 DEBUG auth start, request: GET /v3/auth/user/list
+
+2026-05-15 17:10:36,524 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/users', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:10:37,107 DEBUG auth start, request: GET /v3/auth/role/list
+
+2026-05-15 17:10:37,108 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/roles', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:10:38,361 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:38,361 DEBUG auth start, request: GET /v3/auth/permission/list
+
+2026-05-15 17:10:38,362 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:10:38,362 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/permissions', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:13:15,831 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:13:15,832 DEBUG auth start, request: GET /v3/console/ns/service/list
+
+2026-05-15 17:13:15,851 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:13:15,851 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='', name='', type='naming', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:13:32,702 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:13:32,702 DEBUG auth start, request: GET /v3/console/ns/service/list
+
+2026-05-15 17:13:32,704 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-05-15 17:13:32,704 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='', name='', type='naming', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+
+2026-05-15 17:14:05,273 DEBUG auth start, request: GET /v3/console/ns/service/list
+
+2026-05-15 17:14:05,274 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='', name='', type='naming', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3ODg1NDIxOX0.8iv5kBgqMgsq0ten9vgI6VYLp4jXHmmi1x1Jbs_5ldw', globalAdmin=false}
+

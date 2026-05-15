@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+    <properties>
+        <title>untitled - 项目站点</title>
+    </properties>
+
+    <body>
+        <section name="欢迎使用 untitled 项目">
+            <p>这是一个基于 Spring MVC 的登录系统示例项目。</p>
+
+            <subsection name="功能特性">
+                <ul>
+                    <li>用户登录验证</li>
+                    <li>RESTful API 接口</li>
+                    <li>单元测试和集成测试</li>
+                    <li>性能测试（JMeter）</li>
+                </ul>
+            </subsection>
+
+            <subsection name="技术栈">
+                <ul>
+                    <li>Spring Framework 6.0.11</li>
+                    <li>Jakarta Servlet 6.0.0</li>
+                    <li>TestNG 7.8.0</li>
+                    <li>JMeter 5.6.2</li>
+                </ul>
+            </subsection>
+
+            <subsection name="构建和测试">
+                <source>
+# 构建项目
+mvn clean package
+
+# 运行所有测试（包括 JMeter 性能测试）
+mvn verify
+
+# 生成项目站点报告
+mvn site
+                </source>
+            </subsection>
+
+            <subsection name="相关链接">
+                <ul>
+                    <li><a href="project-info.html">项目信息</a></li>
+                    <li><a href="surefire-report.html">单元测试报告</a></li>
+                    <li><a href="jmeter-report.html">JMeter 性能测试报告</a></li>
+                </ul>
+            </subsection>
+        </section>
+    </body>
+</document>

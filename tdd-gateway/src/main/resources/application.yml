@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: tdd-gateway
+  
+  # Nacos 配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+    
+    # Gateway 路由配置
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # 启用服务发现
+          lower-case-service-id: true
+      
+      routes:
+        # 认证服务路由
+        - id: tdd-auth
+          uri: lb://tdd-auth
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+        
+        # 用户服务路由(示例)
+        - id: tdd-user-service
+          uri: lb://tdd-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+      
+      # 全局跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+  
+  # Redis 配置(用于限流)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+
+# Sentinel 配置
+spring.cloud.sentinel:
+  transport:
+    dashboard: localhost:8080
+  eager: true
+
+# 日志配置
+logging:
+  level:
+    com.tdd.meo.gateway: debug
+    org.springframework.cloud.gateway: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
