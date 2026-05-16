@@ -9,7 +9,7 @@ Content-Type: application/json
 
 ### 2. 使用 Token 访问受保护的资源
 GET http://localhost:8089/aaa/hello
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJ0b2tlblR5cGUiOiJhY2Nlc3MiLCJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc3ODkyMDczNSwiZXhwIjoxNzc4OTI3OTM1fQ.MHO4VkLtoYpFePIrMUeTlQcnT1-P8e3keZ4U-iGV41GGPzwkIfo5PPd1YzqKKWg3
 
 ### 3. 刷新 Token
 POST http://localhost:8081/auth/refresh?refreshToken=your_refresh_token_here
