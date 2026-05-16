@@ -4,6 +4,8 @@ services:
   nacos:
     image: nacos/nacos-server:v3.2.1
     container_name: nacos-standalone-mysql
+    volumes:
+      - ./docker/nacos/application.properties:/home/nacos/conf/application.properties
     env_file:
       - ./nacos-docker/env/nacos-standalone-mysql.env
     ports:
@@ -16,6 +18,7 @@ services:
     restart: always
     networks:
       - tdd-network
+
   mysql:
     container_name: mysql
     image: mysql:8.0.30
@@ -64,6 +67,20 @@ services:
       - "9411:9411"
     networks:
       - tdd-network
+
+  # Seata Server 分布式事务协调器
+  seata-server:
+    image: apache/seata-server:2.5.0
+    container_name: tdd-seata-server
+    ports:
+      - "7091:7091"
+      - "8091:8091"
+    environment:
+      - SEATA_PORT=8091
+      - STORE_MODE=file
+    networks:
+      - tdd-network
+    restart: always
 
 networks:
   tdd-network:

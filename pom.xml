@@ -44,6 +44,10 @@
         <module>zz-gaate</module>
         <module>zz-untitled</module>
         <module>zz-hello</module>
+        <module>zz-nacos-ai</module>
+        <module>tdd-order-service</module>
+        <module>tdd-account-service</module>
+        <module>tdd-business-service</module>
     </modules>
 
     <dependencyManagement>
