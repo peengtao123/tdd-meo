@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .user-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .user-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .user-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .user-info-value {
+            color: #333;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .not-logged-in {
+            padding: 30px;
+        }
+
+        .not-logged-in p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>欢迎使用 TDD-MEO 系统</h1>
+        <p>微服务架构平台</p>
+    </div>
+
+    <div id="userInfoSection" style="display: none;">
+        <div class="user-info">
+            <h3>用户信息</h3>
+            <div class="user-info-item">
+                <span class="user-info-label">用户名:</span>
+                <span class="user-info-value" id="displayUsername">-</span>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">用户ID:</span>
+                <span class="user-info-value" id="displayUserId">-</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-danger" onclick="logout()">退出登录</button>
+        </div>
+    </div>
+
+    <div id="notLoggedInSection" class="not-logged-in">
+        <p>您尚未登录，请先登录后访问系统功能</p>
+        <div class="btn-group">
+            <a href="/login" class="btn btn-primary">去登录</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 页面加载时检查登录状态
+    window.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+    });
+
+    function checkLoginStatus() {
+        const accessToken = localStorage.getItem('accessToken');
+        const username = localStorage.getItem('username');
+        const userId = localStorage.getItem('userId');
+
+        if (accessToken && username) {
+            // 已登录
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('displayUserId').textContent = userId || '-';
+            document.getElementById('userInfoSection').style.display = 'block';
+            document.getElementById('notLoggedInSection').style.display = 'none';
+        } else {
+            // 未登录
+            document.getElementById('userInfoSection').style.display = 'none';
+            document.getElementById('notLoggedInSection').style.display = 'block';
+        }
+    }
+
+    function logout() {
+        const accessToken = localStorage.getItem('accessToken');
+
+        if (confirm('确定要退出登录吗？')) {
+            // 清除本地存储
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('username');
+
+            // 可以调用后端登出接口
+            if (accessToken) {
+                fetch('/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken,
+                        'Content-Type': 'application/json'
+                    }
+                }).catch(err => {
+                    console.error('登出请求失败:', err);
+                });
+            }
+
+            // 刷新页面
+            window.location.reload();
+        }
+    }
+</script>
+</body>
+</html>

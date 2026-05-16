@@ -4,7 +4,7 @@ package org.springframework.samples;
  * Hello world!
  *
  */
-public class App 
+public class AppUnititled
 {
     public static void main( String[] args )
     {
