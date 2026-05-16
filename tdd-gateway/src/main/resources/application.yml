@@ -45,24 +45,7 @@ spring:
 #      locator:
 #        enabled: true  # 启用服务发现
 #        lower-case-service-id: true
-#
-#      routes:
-#        # 认证服务路由
-#        - id: tdd-auth
-#          uri: lb://tdd-auth
-#          predicates:
-#            - Path=/auth/**
-#          filters:
-#            - StripPrefix=0
-#
-#        # 用户服务路由(示例)
-#        - id: tdd-user-service
-#          uri: lb://tdd-user-service
-#          predicates:
-#            - Path=/api/user/**
-#          filters:
-#            - StripPrefix=1
-#
+
 #      # 全局跨域配置
 #      globalcors:
 #        cors-configurations:

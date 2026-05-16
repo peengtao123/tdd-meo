@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>gaate</artifactId>
+	<artifactId>zz-gaate</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>gaate</name>
+	<name>zz-gaate</name>
 	<description/>
 	
 	<properties>

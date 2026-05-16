@@ -41,6 +41,9 @@
         <module>tdd-gateway</module>
         <module>tdd-user-service</module>
         <module>tdd-aaa</module>
+        <module>zz-gaate</module>
+        <module>zz-untitled</module>
+        <module>zz-hello</module>
     </modules>
 
     <dependencyManagement>

@@ -16,7 +16,7 @@ services:
     image: bladex/sentinel-dashboard:1.8.6
     container_name: tdd-sentinel
     ports:
-      - "8080:8080"
+      - "8858:8858"
     environment:
       - JAVA_OPTS=-Dserver.port=8080
     networks:
