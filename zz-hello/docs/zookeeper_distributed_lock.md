@@ -256,7 +256,7 @@ public class ConfigManager {
 
 ```java
 // ❌ 错误：锁粒度过粗
-public void processOrder(Order order) {
+public void processOrder(com.tdd.meo.BusinessApplication.Order order) {
     globalLock.lock();  // 锁定所有订单处理
     try {
         // 处理订单
@@ -266,7 +266,7 @@ public void processOrder(Order order) {
 }
 
 // ✅ 正确：细粒度锁
-public void processOrder(Order order) {
+public void processOrder(com.tdd.meo.BusinessApplication.Order order) {
     String lockKey = "order-" + order.getId();
     DistributedLock orderLock = new CuratorDistributedLock(zkConnect, lockKey);
     

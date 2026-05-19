@@ -16,8 +16,6 @@ services:
       mysql:
         condition: service_healthy
     restart: always
-    networks:
-      - tdd-network
 
   mysql:
     container_name: mysql
@@ -36,52 +34,33 @@ services:
       interval: 5s
       timeout: 10s
       retries: 10
-    networks:
-      - tdd-network
-  # Redis 缓存
+  
   redis:
     image: redis:7-alpine
     container_name: tdd-redis
     ports:
       - "6379:6379"
     command: redis-server --appendonly yes
-    networks:
-      - tdd-network
 
-  # Sentinel 控制台(可选)
   sentinel:
     image: bladex/sentinel-dashboard:1.8.6
     container_name: tdd-sentinel
     ports:
       - "8858:8858"
     environment:
-      - JAVA_OPTS=-Dserver.port=8080
-    networks:
-      - tdd-network
+      - JAVA_OPTS=-Dserver.port=8858
 
-  # Zipkin 链路追踪(可选)
   zipkin:
-    image: openzipkin/zipkin:latest
+    image: openzipkin/zipkin
     container_name: tdd-zipkin
     ports:
       - "9411:9411"
-    networks:
-      - tdd-network
 
-  # Seata Server 分布式事务协调器
   seata-server:
     image: apache/seata-server:2.5.0
-    container_name: tdd-seata-server
+    container_name: seata-server
+    volumes:
+      - ./docker/seata/resources/application.yml:/seata-server/resources/application.yml
     ports:
       - "7091:7091"
       - "8091:8091"
-    environment:
-      - SEATA_PORT=8091
-      - STORE_MODE=file
-    networks:
-      - tdd-network
-    restart: always
-
-networks:
-  tdd-network:
-    driver: bridge

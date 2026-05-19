@@ -48,6 +48,7 @@
         <module>tdd-order-service</module>
         <module>tdd-account-service</module>
         <module>tdd-business-service</module>
+        <module>tdd-storage-service</module>
     </modules>
 
     <dependencyManagement>
