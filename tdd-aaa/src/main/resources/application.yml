@@ -12,7 +12,8 @@ spring:
     import:
       - optional:nacos:nacos-config-example.properties?refreshEnabled=true
   datasource:
-    driver-class-name: org.h2.Driver
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    url: jdbc:p6spy:h2:mem:test
     username: root
     password: test
   sql:
@@ -30,5 +31,12 @@ management:
         endpoint: http://localhost:9411/api/v2/spans
 
 
-
 # DataSource Config
+decorator:
+  datasource:
+    p6spy:
+      # 日志格式
+      log-format: "\ntime:%(executionTime) || sql:%(sql)\n"
+      # 自定义日志类
+      logging: custom
+      custom-appender-class: com.tdd.meo.StdoutLogger
