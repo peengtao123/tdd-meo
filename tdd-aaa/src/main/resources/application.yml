@@ -11,6 +11,14 @@ spring:
   config:
     import:
       - optional:nacos:nacos-config-example.properties?refreshEnabled=true
+  datasource:
+    driver-class-name: org.h2.Driver
+    username: root
+    password: test
+  sql:
+    init:
+      schema-locations: classpath:db/schema-h2.sql
+      data-locations: classpath:db/data-h2.sql
 management:
   tracing:
     sampling:
@@ -18,4 +26,9 @@ management:
     export:
       enabled: true
       zipkin:
+        enabled: true
         endpoint: http://localhost:9411/api/v2/spans
+
+
+
+# DataSource Config
