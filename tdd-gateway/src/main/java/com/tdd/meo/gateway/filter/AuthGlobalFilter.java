@@ -39,7 +39,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
      */
     private static final List<String> WHITE_LIST = Arrays.asList(
             "/auth/login",
-            "/auth/refresh",
+            "/auth/refresh","/user/list",
             "/actuator/health"
     );
 

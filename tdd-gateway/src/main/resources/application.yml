@@ -21,9 +21,9 @@ spring:
               lower-case-service-id: true
           routes:
             - id: nacos-config-example
-              uri: lb://nacos-config-example
+              uri: lb://tdd-aaa
               predicates:
-                  - Path=/aaa/**
+                  - Path=/user/**
               filters:
                 - StripPrefix=0
             # 认证服务路由
@@ -73,6 +73,15 @@ spring.cloud.sentinel:
     dashboard: localhost:8080
   eager: true
 
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      enabled: true
+      zipkin:
+        enabled: true
+        endpoint: http://localhost:9411/api/v2/spans
 # 日志配置
 logging:
   level:
